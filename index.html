@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vStream — Website Under Development | Connected Medical & Scientific Education</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0D1B2A',
+              deep: '#08121D',
+              card: '#1B2D42',
+              cardHover: '#223852',
+            },
+            vstream: {
+              blue: '#67B7E1',
+              border: '#4B82AF',
+              muted: '#B9CDE1',
+              grey: '#8E9AA7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #0D1B2A;
+      color: #FFFFFF;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Fluid clamp() typography for balanced desktop and mobile scaling */
+    .fluid-h1 {
+      font-size: clamp(1.95rem, 3.8vw + 0.85rem, 3.5rem);
+      line-height: 1.1;
+    }
+    .fluid-h2 {
+      font-size: clamp(1.35rem, 1.8vw + 0.75rem, 1.85rem);
+      line-height: 1.22;
+    }
+
+    /* Architectural grid background */
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(103, 183, 225, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(103, 183, 225, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Glassmorphism Slate Cards */
+    .v-card {
+      background-color: rgba(27, 45, 66, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(75, 130, 175, 0.4);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .v-card:hover {
+      border-color: #67B7E1;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -10px rgba(4, 12, 22, 0.7);
+    }
+
+    @keyframes slowFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .node-float {
+      animation: slowFloat 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between bg-arch-grid relative selection:bg-vstream-blue selection:text-navy">
+
+  <!-- ==================== SUBTLE ARCHITECTURAL SVG NETWORK BACKGROUND ==================== -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <!-- Ambient Top & Bottom Glows -->
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[760px] h-[360px] bg-vstream-blue/10 blur-[140px] rounded-full"></div>
+    <div class="absolute bottom-0 right-0 w-[540px] h-[340px] bg-vstream-border/10 blur-[130px] rounded-full"></div>
+
+    <!-- Architectural Node Network Overlay -->
+    <svg class="w-full h-full opacity-35" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Orbital Rings -->
+      <circle cx="720" cy="310" r="390" stroke="#4B82AF" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 6" />
+      <circle cx="720" cy="310" r="260" stroke="#67B7E1" stroke-opacity="0.16" stroke-width="1" />
+
+      <!-- Connector Vectors -->
+      <line x1="180" y1="180" x2="470" y2="275" stroke="#4B82AF" stroke-opacity="0.35" stroke-width="1.2" />
+      <line x1="470" y1="275" x2="720" y2="170" stroke="#67B7E1" stroke-opacity="0.3" stroke-width="1.2" />
+      <line x1="720" y1="170" x2="980" y2="265" stroke="#67B7E1" stroke-opacity="0.3" stroke-width="1.2" />
+      <line x1="980" y1="265" x2="1270" y2="165" stroke="#4B82AF" stroke-opacity="0.35" stroke-width="1.2" />
+      <line x1="250" y1="680" x2="530" y2="575" stroke="#4B82AF" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 4" />
+      <line x1="910" y1="575" x2="1210" y2="690" stroke="#4B82AF" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 4" />
+
+      <!-- Architectural Nodes -->
+      <g class="node-float">
+        <circle cx="180" cy="180" r="4.5" fill="#67B7E1" fill-opacity="0.7" />
+        <circle cx="180" cy="180" r="11" stroke="#67B7E1" stroke-opacity="0.3" />
+        <circle cx="470" cy="275" r="4" fill="#67B7E1" fill-opacity="0.6" />
+        <circle cx="980" cy="265" r="4" fill="#67B7E1" fill-opacity="0.6" />
+        <circle cx="1270" cy="165" r="4.5" fill="#67B7E1" fill-opacity="0.7" />
+        <circle cx="1270" cy="165" r="11" stroke="#67B7E1" stroke-opacity="0.3" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ==================== 1. TOP HEADER ==================== -->
+  <header class="sticky top-0 z-20 w-full border-b border-vstream-border/25 bg-navy/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Inline SVG vStream Logo -->
+      <a href="#" class="flex items-center gap-2.5 focus:outline-none shrink-0" aria-label="vStream Home">
+        <svg class="h-8 sm:h-10 w-auto" viewBox="0 0 250 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="4" width="48" height="48" rx="11" fill="#67B7E1" />
+          <path d="M13 31.5L36.5 14.5L33 41.5L24.5 32.5L13 31.5Z" fill="#FFFFFF" />
+          <text x="62" y="39" font-family="Inter, sans-serif" font-weight="800" font-size="31" letter-spacing="1.5">
+            <tspan fill="#94A3B8">V</tspan><tspan fill="#67B7E1">STREAM</tspan>
+          </text>
+        </svg>
+      </a>
+
+      <!-- Right Controls: Obfuscated 'Get in touch' / 'Nous contacter' Button + EN / FR Toggle -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5">
+        <button
+          type="button"
+          onclick="triggerContactMail()"
+          class="min-h-[38px] inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-navy-card hover:bg-navy-cardHover border border-vstream-border/50 hover:border-vstream-blue text-xs sm:text-sm font-semibold text-white transition-all"
+        >
+          <svg class="w-4 h-4 text-vstream-blue shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          <span data-i18n="nav.contact">Get in touch</span>
+        </button>
+
+        <!-- Functional EN / FR Language Switcher -->
+        <div class="inline-flex items-center rounded-xl bg-navy-card p-1 border border-vstream-border/45" role="group" aria-label="Language switcher">
+          <button
+            type="button"
+            id="btn-lang-en"
+            onclick="setLanguage('en')"
+            class="min-w-[38px] min-h-[32px] px-2.5 py-1 text-xs font-bold rounded-lg bg-vstream-blue text-navy transition-all"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            id="btn-lang-fr"
+            onclick="setLanguage('fr')"
+            class="min-w-[38px] min-h-[32px] px-2.5 py-1 text-xs font-bold rounded-lg text-vstream-muted hover:text-white transition-all"
+          >
+            FR
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="relative z-10 flex-grow flex flex-col justify-center max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+    
+    <!-- ==================== 2. HERO / CENTERPIECE ==================== -->
+    <section class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+      <!-- Status Pill Badge with Pulsing Sky-Blue Indicator Dot -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-navy-card/90 border border-vstream-border/50 text-vstream-blue text-xs sm:text-sm font-semibold tracking-wide mb-6 shadow-lg shadow-navy-deep/50">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-vstream-blue opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-vstream-blue"></span>
+        </span>
+        <span data-i18n="hero.status">Platform &amp; Website Under Development</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="fluid-h1 font-extrabold tracking-tight text-white mb-5" data-i18n-html="hero.headline">
+        Architecting <span class="text-vstream-blue">Connected Medical &amp; Scientific Education</span> Live Online.
+      </h1>
+
+      <!-- Executive Subtitle -->
+      <p class="text-base sm:text-lg text-vstream-muted font-normal leading-relaxed max-w-2xl mx-auto mb-8" data-i18n="hero.subtitle">
+        As an independent event-tech architect and connector, vStream unites clinical expertise, scientific societies, and global ecosystems. Our new digital platform is currently in production.
+      </p>
+
+      <!-- Primary Obfuscated CTA Button -->
+      <div class="flex justify-center">
+        <button
+          type="button"
+          onclick="triggerContactMail()"
+          class="w-full sm:w-auto min-h-[50px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-vstream-blue hover:bg-sky-300 text-navy font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-vstream-blue/20"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          <span data-i18n="hero.cta">Get in touch</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 3. MINIMAL, CLEAN FOOTER ==================== -->
+  <footer class="relative z-10 border-t border-vstream-border/25 bg-navy-deep/85 py-6 sm:py-7">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <p class="text-xs sm:text-sm text-vstream-muted" data-i18n="footer.copyright">
+        © 2026 vStream Network — Medical &amp; Scientific Education Live Online
+      </p>
+      <button
+        type="button"
+        onclick="triggerContactMail()"
+        class="text-xs sm:text-sm font-semibold text-vstream-blue hover:underline"
+        data-i18n="nav.contact"
+      >
+        Get in touch
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== BILINGUAL, ANTI-SCRAPING & HONEYPOT LOGIC ==================== -->
+  <script>
+    let currentLang = 'en';
+
+    // Character-code obfuscated email assembly so the literal email string never appears in HTML/JS source
+    function getObfuscatedRecipient() {
+      const userCodes = [104, 101, 108, 108, 111];
+      const domainCodes = [118, 115, 116, 114, 101, 97, 109, 46, 110, 101, 116, 119, 111, 114, 107];
+      const user = String.fromCharCode.apply(null, userCodes);
+      const domain = String.fromCharCode.apply(null, domainCodes);
+      return user + String.fromCharCode(64) + domain;
+    }
+
+    function triggerContactMail() {
+      const recipient = getObfuscatedRecipient();
+      const subject = encodeURIComponent('vStream — Contact');
+      window.location.href = 'mailto:' + recipient + '?subject=' + subject;
+    }
+
+    const translations = {
+      en: {
+        'nav.contact': 'Get in touch',
+        'hero.status': 'Platform & Website Under Construction',
+        'hero.headline': 'Architecting <span class="text-vstream-blue">Connected Medical &amp; Scientific Education</span> Live Online.',
+        'hero.subtitle': 'As an independent event-tech architect and connector, vStream unites clinical expertise, scientific societies, and global ecosystems. Our new digital platform is currently in production.',
+        'hero.cta': 'Get in touch',
+        'footer.copyright': '© 2026 vStream — Medical & Scientific Education Live Online'
+      },
+      fr: {
+        'nav.contact': 'Nous contacter',
+        'hero.status': 'Plateforme et site en cours de construction',
+        'hero.headline': 'Architecturer la <span class="text-vstream-blue">formation médicale et scientifique connectée</span> en direct.',
+        'hero.subtitle': 'En tant qu’architecte event-tech indépendant et connecteur, vStream réunit les expertises cliniques, les sociétés savantes et les écosystèmes internationaux. Notre nouvelle plateforme est en cours de finalisation.',
+        'hero.cta': 'Nous contacter',
+        'footer.copyright': '© 2026 vStream — Medical & Scientific Education Live Online'
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnFr = document.getElementById('btn-lang-fr');
+
+      if (lang === 'en') {
+        btnEn.className = 'min-w-[38px] min-h-[32px] px-2.5 py-1 text-xs font-bold rounded-lg bg-vstream-blue text-navy transition-all';
+        btnFr.className = 'min-w-[38px] min-h-[32px] px-2.5 py-1 text-xs font-bold rounded-lg text-vstream-muted hover:text-white transition-all';
+      } else {
+        btnFr.className = 'min-w-[38px] min-h-[32px] px-2.5 py-1 text-xs font-bold rounded-lg bg-vstream-blue text-navy transition-all';
+        btnEn.className = 'min-w-[38px] min-h-[32px] px-2.5 py-1 text-xs font-bold rounded-lg text-vstream-muted hover:text-white transition-all';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    }
+  </script>
+</body>
+</html>
